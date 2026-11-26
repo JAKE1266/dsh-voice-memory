@@ -1,0 +1,14 @@
+# ============================================================================
+# dsh-voice-memory —— DSH bundle patch（挂载声明）
+# ============================================================================
+# DSH 启动时按 bundle 层栈叠加各插件的 patch，本文件把「声音记忆」的 host 半
+# 插入 profile 的配置树；浏览器半由 dsh-client-modules 依照 package.json 里的
+# dsh.client 声明自动加载（与官方 ui-* 包同一套机制）。
+#
+# 安装：
+#   dsh plugin --profile desktop add link:<本目录绝对路径>
+# ============================================================================
+
+- insert:
+    - id: voice-memory
+      name: dsh-voice-memory

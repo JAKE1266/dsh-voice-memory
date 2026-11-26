@@ -1,0 +1,63 @@
+{
+  "name": "dsh-voice-memory",
+  "version": "0.1.0",
+  "description": "声音记忆 (Voice Memory) — 听声辨人：用 DSH 自带的 sherpa-onnx 原生引擎做说话人分离与声纹识别，跨会话记住每个声音并标注「这句话是谁说的」。",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "icon.svg",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run-all.mjs",
+    "test:identity": "node test/selftest.mjs",
+    "test:engine": "node test/engine.test.mjs",
+    "test:host": "node test/host.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "speaker-diarization",
+    "voiceprint",
+    "speaker-verification",
+    "sherpa-onnx",
+    "audio"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1 || >=4.0.5-0 <5"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "license": "MIT"
+}

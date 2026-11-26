@@ -1,0 +1,9 @@
+node_modules/
+*.log
+data/
+*.wav
+*.mp3
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
